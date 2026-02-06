@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Mobile only */
+.desktop-warning {
+    display: none;
+    color: white;
+    font-size: 22px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .container { display: none; }
+    .desktop-warning { display: block; }
+}
+
+/* Card */
+.container {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+h1 { color: #ff4d6d; }
+
+/* Buttons */
+.buttons {
+    position: relative;
+    height: 130px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    position: absolute;
+    background: #ccc;
+    left: 55%;
+    top: 50%;
+}
+
+/* Result */
+.result {
+    display: none;
+}
+
+.cute-images img {
+    width: 110px;
+    border-radius: 15px;
+    margin: 8px;
+}
+
+/* Hearts */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    from {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="desktop-warning">
+📱 Please open on **mobile** for best experience 💖
+</div>
+
+<div class="container">
+    <h1 id="title"></h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😜</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Yaaaay! 🥰💖</h2>
+        <p>You are my Valentine forever 💕</p>
+        <div class="cute-images">
+            <img src="https://i.imgur.com/4AiXzf8.jpeg">
+            <img src="https://i.imgur.com/QCNbOAo.jpeg">
+            <img src="https://i.imgur.com/1X5R5wB.jpeg">
+        </div>
+    </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>🎁 Surprise!</h2>
+        <p>You said YES 💖🎉</p>
+        <button onclick="closePopup()">Aww 😍</button>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+/* Custom Name */
+const name = "YOUR NAME"; // ✏️ Change here
+document.getElementById("title").innerText =
+`${name}, will you be my Valentine? 💖`;
+
+/* No Button Escape */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.left = Math.random() * 250 + "px";
+    noBtn.style.top = Math.random() * 90 + "px";
+});
+
+/* Yes Button */
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+const music = document.getElementById("music");
+
+yesBtn.addEventListener("click", () => {
+    result.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    music.play();
+    startHearts();
+    confettiExplosion();
+    setTimeout(showPopup, 1500);
+});
+
+/* Hearts */
+function startHearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        document.getElementById("hearts").appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }, 300);
+}
+
+/* 🎉 CONFETTI EXPLOSION */
+function confettiExplosion() {
+    const colors = ["#ff4d6d", "#ffcc00", "#ff66cc", "#66ffcc"];
+    for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration =
+            Math.random() * 2 + 2 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+/* Popup */
+function showPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
